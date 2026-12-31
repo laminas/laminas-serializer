@@ -3,7 +3,8 @@
         "igbinary"
     ],
     "ignore_php_platform_requirements": {
-        "8.4": false
+        "8.4": false,
+        "8.6": true
     },
     "backwardCompatibilityCheck": true
 }
