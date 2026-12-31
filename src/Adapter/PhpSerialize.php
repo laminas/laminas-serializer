@@ -11,9 +11,7 @@ use function preg_match;
 use function serialize;
 use function unserialize;
 
-use const E_NOTICE;
 use const E_WARNING;
-use const PHP_VERSION_ID;
 
 final class PhpSerialize implements AdapterInterface
 {
@@ -103,12 +101,7 @@ final class PhpSerialize implements AdapterInterface
             return false;
         }
 
-        $errorLevel = E_NOTICE;
-        if (PHP_VERSION_ID >= 80300) {
-            $errorLevel = E_WARNING;
-        }
-
-        ErrorHandler::start($errorLevel);
+        ErrorHandler::start(E_WARNING);
         // The second parameter to unserialize() is only available on PHP 7.0 or higher
 
         $ret = unserialize($serialized, ['allowed_classes' => $this->getOptions()->getAllowedClasses()]);
